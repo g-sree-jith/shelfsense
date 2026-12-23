@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
       - run: uv sync --locked
       - run: uv run pre-commit run --all-files
-      - run: uv run pytest
+      - run: uv run mypy src
+      - run: uv run pytest -q --maxfail=1
